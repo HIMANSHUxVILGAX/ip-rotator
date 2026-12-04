@@ -7,4 +7,8 @@ How to run:
 pip install -r requirements.txt
 python src/main.py
 
+Test dashboard:
+python src/dashboard.py
+(then open http://127.0.0.1:8080)
+
 Note: Tor Expert Bundle should be running on port 9050 and 9051.
