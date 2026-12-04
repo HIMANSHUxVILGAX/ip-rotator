@@ -1,0 +1,10 @@
+{
+  "socks_host": "127.0.0.1",
+  "socks_port": 9050,
+  "control_port": 9051,
+  "control_password": "",
+  "interval_sec": 30,
+  "max_retries": 3,
+  "cooldown_sec": 5,
+  "ip_check_url": "https://api.ipify.org?format=json"
+}
