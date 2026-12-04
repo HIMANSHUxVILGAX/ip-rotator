@@ -1,21 +1,10 @@
-# Automated IP Rotation System (WIP)
+# IP Rotator (TCS JAP Project)
 
-Python + Tor SOCKS5/ControlPort tool to rotate public IP on a timer.
+Python script to rotate public IP using Tor socks5 + control port.
+Still work in progress (phase 1 only).
 
-## Setup (in progress)
-1. Install Tor Expert Bundle (make sure `tor.exe` is running with ControlPort 9051 and SocksPort 9050)
-2. Install libs:
-   ```
-   pip install -r requirements.txt
-   ```
-3. Run:
-   ```
-   python src/main.py
-   ```
+How to run:
+pip install -r requirements.txt
+python src/main.py
 
-## Status
-- [x] Folder structure & config loader
-- [x] Basic IP check over socks5h + ControlPort socket test
-- [ ] NEWNYM signal + cooldown (working on it)
-- [ ] Scheduler loop + Ctrl+C summary
-- [ ] IP collision guard & log file saving
+Note: Tor Expert Bundle should be running on port 9050 and 9051.

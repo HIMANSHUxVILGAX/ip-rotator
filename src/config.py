@@ -1,38 +1,27 @@
 import json
 import os
 
+DEFAULT_CFG = {
+    "socks_host": "127.0.0.1",
+    "socks_port": 9050,
+    "control_port": 9051,
+    "interval_sec": 30,
+    "max_retries": 3,
+    "ip_url": "https://api.ipify.org?format=json"
+}
 
-def load_config(path="config.example.json"):
-    # load json config or fallback to defaults
-    defaults = {
-        "socks_host": "127.0.0.1",
-        "socks_port": 9050,
-        "control_port": 9051,
-        "control_password": "",
-        "interval_sec": 30,
-        "max_retries": 3,
-        "cooldown_sec": 5,
-        "ip_check_url": "https://api.ipify.org?format=json"
-    }
+def load_config(file_path="config.example.json"):
+    if not os.path.exists(file_path):
+        return DEFAULT_CFG.copy()
 
-    if not os.path.exists(path):
-        print("config file not found, using defaults")
-        return defaults
+    f = open(file_path, "r")
+    cfg = json.load(f)
+    f.close()
 
-    with open(path, "r") as f:
-        data = json.load(f)
+    if cfg.get("interval_sec", 30) < 10:
+        cfg["interval_sec"] = 10
 
-    # merge with defaults in case something is missing
-    for k in defaults:
-        if k not in data:
-            data[k] = defaults[k]
+    if cfg.get("socks_port", 9050) <= 0 or cfg.get("control_port", 9051) <= 0:
+        print("invalid port in config")
 
-    # basic check for interval & ports
-    if data["interval_sec"] < 10:
-        print("interval too low, setting to 10s")
-        data["interval_sec"] = 10
-
-    if not (1 <= data["socks_port"] <= 65535) or not (1 <= data["control_port"] <= 65535):
-        raise ValueError("invalid port number in config")
-
-    return data
+    return cfg

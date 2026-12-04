@@ -1,18 +1,10 @@
-# todo: keep recent IP list (sliding window) to catch duplicate exit IPs
+seen_ips = []
 
-recent_ips = []
+def check_duplicate(ip):
+    return ip in seen_ips
 
-
-def is_duplicate_ip(new_ip):
-    # basic check against recent ips
-    if new_ip in recent_ips:
-        return True
-    return False
-
-
-def record_ip(ip, max_history=5):
-    # todo: add backoff retry helper here later
+def add_ip(ip):
     if ip:
-        recent_ips.append(ip)
-        if len(recent_ips) > max_history:
-            recent_ips.pop(0)
+        seen_ips.append(ip)
+        if len(seen_ips) > 5:
+            seen_ips.pop(0)
